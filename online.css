@@ -1,0 +1,17 @@
+.online-login{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:14vh 24px 40px;box-sizing:border-box;background:var(--paper,#f4f5f0);color:inherit;text-align:center}
+.online-login h1{font:500 46px/1.2 Georgia,serif;margin:8px 0 12px}
+.online-login>.primary-button{display:inline-flex;margin:18px auto 0;text-decoration:none;font-size:15px;padding:13px 24px}
+.online-code{display:flex;gap:9px;justify-content:center;align-items:flex-end;margin:44px auto 0;max-width:340px}
+.online-code label{flex:1;text-align:left;font-size:13px;line-height:1.7}
+.online-code input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;font:600 16px/1.3 monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line,#cdd5ca);border-radius:7px;background:var(--surface,#fff);color:inherit}
+.online-code button{min-height:44px}
+.online-login .form-error{max-width:340px;margin:16px auto 0}
+.online-sync{font-size:11px;padding:7px 11px;white-space:nowrap}
+.online-sync[data-estado=pronto]{color:var(--muted)}
+.online-sync[data-estado=erro],.online-sync[data-estado=entrar]{color:#ad604b}
+.card-documents{flex-wrap:wrap}
+.card-documents .offline-pronto{color:var(--accent)}
+.sidebar-bottom .online-action{display:block;margin-top:8px;text-align:left}
+.reader-shell,.online-login{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:580px){.online-sync{font-size:10px;padding:7px 9px}}
+.speech-source-field,.speech-voice-guide{display:none!important}

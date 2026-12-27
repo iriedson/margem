@@ -1,0 +1,15 @@
+.reader-article .reader-gloss-term{color:inherit}
+.reader-article .reader-gloss-button{display:inline-flex;align-items:center;justify-content:center;vertical-align:super;width:1.2em;min-width:1.2em;height:1.2em;min-height:0;margin:0 .07em 0 .14em;padding:0;border:0;border-radius:50%;background:var(--accent-soft,#e8efe6);color:var(--accent,#2e624b);font:600 .61em/1 Georgia,serif;cursor:help;text-indent:0;position:relative;touch-action:manipulation;box-shadow:0 0 0 1px transparent;transition:background .15s,box-shadow .15s}
+.reader-article .reader-gloss-button::before{content:"";position:absolute;inset:-7px}
+.reader-article .reader-gloss-button:hover,.reader-article .reader-gloss-button[aria-expanded="true"]{box-shadow:0 0 0 1px var(--accent,#2e624b);background:var(--surface,#fffefa)}
+.reader-article .reader-gloss-button:focus-visible{outline:2px solid var(--accent,#2e624b);outline-offset:4px}
+.reader-article .reader-gloss-button[hidden]{display:none!important}
+.reader-article[data-reader-glossary-mode="tooltip"] .reader-gloss-translation{display:none}
+.reader-article[data-reader-glossary-mode="inline"] .reader-gloss-translation{display:inline}
+.reader-gloss-tooltip{position:fixed;z-index:120;width:max-content;max-width:min(370px,calc(100vw - 24px));padding:14px 17px;border:1px solid var(--line,#e1e5dc);border-radius:9px;background:var(--surface,#fffefa);color:var(--ink,#242e2a);box-shadow:0 8px 35px #10231924;font:400 12px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere;overflow-y:auto;text-align:left;text-indent:0;overscroll-behavior:contain;box-sizing:border-box;user-select:text}
+.reader-gloss-tooltip[hidden]{display:none!important}
+.reader-gloss-tooltip-term{display:block;color:var(--accent,#2e624b);font-size:10px;font-weight:650;line-height:1.6;margin-bottom:5px}
+.reader-gloss-tooltip-text{display:block}
+@media(pointer:coarse){.reader-article .reader-gloss-button{width:1.4em;min-width:1.4em;height:1.4em;margin-left:.19em;cursor:pointer}.reader-gloss-tooltip{font-size:13px;padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.reader-article .reader-gloss-button{transition:none}}
+@media print{.reader-article .reader-gloss-button,.reader-gloss-tooltip{display:none!important}.reader-article[data-reader-glossary-mode] .reader-gloss-translation{display:inline!important}}

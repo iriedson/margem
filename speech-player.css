@@ -1,0 +1,65 @@
+.speech-host{flex:0 0 auto;min-width:0;background:var(--surface,#fffefa);border-bottom:1px solid var(--line,#e1e5dc);z-index:5}
+.speech-host[hidden]{display:none!important}
+.speech-player{max-width:1500px;margin:0 auto;padding:14px 30px 11px;color:var(--ink,#242e2a);font:12px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.speech-main{display:flex;align-items:center;gap:24px;min-width:0}
+.speech-heading{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.speech-heading-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;color:var(--accent,#2e624b);background:var(--accent-soft,#e8efe6)}
+.speech-heading-icon svg{width:19px;height:19px}
+.speech-heading h2{font-size:12px;font-weight:600;line-height:1.5;margin:0 0 2px}
+.speech-status{font-size:10px;color:var(--muted,#738078);margin:0;line-height:1.6;overflow-wrap:anywhere}
+.speech-status.speech-error{color:#ae5b43}
+.speech-transport{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.speech-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:7px;min-height:35px;padding:7px 10px;color:var(--ink,#242e2a);background:transparent;font:500 11px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.speech-button svg{width:17px;height:17px;flex:0 0 auto}
+.speech-button:hover:not(:disabled){color:var(--accent,#2e624b);background:var(--accent-soft,#e8efe6)}
+.speech-button:disabled{opacity:.35;cursor:default}
+.speech-icon-button{width:35px;min-width:35px;padding:7px}
+.speech-play{background:var(--accent,#2e624b);color:var(--surface,#fffefa);min-width:116px;padding:8px 14px;border-color:var(--accent,#2e624b)}
+.speech-play:hover:not(:disabled){background:var(--accent,#2e624b);color:var(--surface,#fffefa);filter:brightness(.94)}
+.speech-play svg{width:17px;height:17px}
+.speech-close{color:var(--muted,#738078);margin-left:2px}
+.speech-position-row{display:flex;align-items:center;gap:12px;margin:9px 0 0}
+.speech-position{font-size:9px;line-height:1.4;white-space:nowrap;min-width:105px;text-align:right;color:var(--muted,#738078);font-variant-numeric:tabular-nums}
+.speech-progress{display:block;width:100%;height:3px;appearance:none;-webkit-appearance:none;border:0;border-radius:5px;overflow:hidden;flex:1;background:var(--line,#e1e5dc);color:var(--accent,#2e624b)}
+.speech-progress::-webkit-progress-bar{background:var(--line,#e1e5dc);border-radius:5px}
+.speech-progress::-webkit-progress-value{background:var(--accent,#2e624b);border-radius:5px}
+.speech-progress::-moz-progress-bar{background:var(--accent,#2e624b);border-radius:5px}
+.speech-settings{margin-top:7px}
+.speech-settings summary{display:inline-flex;align-items:center;gap:5px;list-style:none;font-size:10px;color:var(--muted,#738078);cursor:pointer;user-select:none;padding:3px 0}
+.speech-settings summary::-webkit-details-marker{display:none}
+.speech-settings summary svg{width:12px;height:12px;transition:transform .15s}
+.speech-settings[open] summary svg{transform:rotate(180deg)}
+.speech-options{display:flex;align-items:flex-end;gap:14px;margin:8px 0 0;min-width:0;flex-wrap:wrap}
+.speech-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.speech-field>span{font-size:9px;font-weight:600;color:var(--muted,#738078)}
+.speech-field select{font:11px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink,#242e2a);background:var(--bg,#f5f4ef);border:1px solid var(--line,#e1e5dc);border-radius:6px;padding:7px 27px 7px 9px;min-height:33px;width:100%;max-width:100%;text-overflow:ellipsis;cursor:pointer}
+.speech-field select:disabled{opacity:.55;cursor:default}
+.speech-source-field{width:170px;flex:0 1 170px}
+.speech-voice-field{flex:1 1 220px;max-width:370px}
+.speech-rate-field{width:100px;flex:0 0 100px}
+.speech-follow{display:flex;align-items:center;gap:7px;min-height:33px;font-size:10px;line-height:1.5;color:var(--muted,#738078);cursor:pointer}
+.speech-follow-input{accent-color:var(--accent,#2e624b);width:14px;height:14px;margin:0;flex:0 0 auto;cursor:pointer}
+.speech-start-here{font-size:10px;min-height:33px;margin-left:auto;border-color:var(--line,#e1e5dc)}
+.speech-start-here svg{width:14px;height:14px}
+.speech-comparison{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:9px;color:var(--muted,#738078)}
+.speech-sample{min-height:29px;border-color:var(--line,#e1e5dc);padding:5px 9px;font-size:10px}
+.speech-sample svg{width:13px;height:13px}
+.speech-voice-notice{display:flex;gap:8px;align-items:baseline;margin-top:6px;font-size:9px;color:var(--muted,#738078);min-width:0}
+.speech-refresh{padding:0;border:0;background:none;color:var(--accent,#2e624b);text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer;flex:0 0 auto}
+.speech-help{font-size:9px;color:var(--muted,#738078);line-height:1.7;margin:4px 0 0;max-width:900px}
+.speech-voice-guide{display:inline-flex;align-items:center;gap:3px;font-size:9px;color:var(--accent,#2e624b);text-underline-offset:2px;margin-top:3px}
+.speech-voice-guide[hidden]{display:none}
+.speech-voice-guide svg{width:10px;height:10px;transform:rotate(-90deg)}
+.speech-player button:focus-visible,.speech-player select:focus-visible,.speech-player input:focus-visible,.speech-player a:focus-visible,.speech-settings summary:focus-visible{outline:2px solid var(--accent,#2e624b);outline-offset:3px}
+::highlight(margem-speech){background:#b9d3db88;color:inherit;text-decoration:underline;text-decoration-color:#739ca5;text-underline-offset:3px}
+.reader-article .speech-current-block{background:#b9d3db36;box-shadow:-3px 0 0 #83a8ad;outline-offset:4px}
+body[data-theme="dark"] ::highlight(margem-speech){background:#688eaa70;color:inherit;text-decoration-color:#88b4c4}
+body[data-theme="dark"] .reader-article .speech-current-block{background:#688eaa25;box-shadow:-3px 0 0 #88b4c4}
+body[data-theme="dark"] .speech-play{color:#17281d}
+body[data-theme="dark"] .speech-play:hover:not(:disabled){color:#17281d}
+@media(min-width:1600px){.speech-player{padding-left:38px;padding-right:38px}}
+@media(max-width:1000px){.speech-player{padding-left:20px;padding-right:20px}.speech-main{gap:14px}.speech-options{gap:12px;flex-wrap:wrap}.speech-voice-field{max-width:none;flex:1 1 230px}.speech-follow{flex:1 0 auto}.speech-start-here{margin-left:0}}
+@media(max-width:640px){.speech-player{padding:11px 12px 8px}.speech-main{position:relative;gap:8px;flex-wrap:wrap;padding-right:29px}.speech-heading{flex:1 1 100%;gap:8px;min-height:34px}.speech-heading-icon{width:30px;height:30px}.speech-heading-icon svg{width:16px;height:16px}.speech-heading h2{font-size:11px}.speech-status{font-size:9px;line-height:1.5}.speech-close{position:absolute;right:-4px;top:-2px;width:30px;min-width:30px;min-height:30px}.speech-transport{flex:1;justify-content:center;gap:9px;padding-right:0}.speech-play{min-width:126px;min-height:37px}.speech-icon-button{min-height:35px}.speech-position-row{gap:9px;margin-top:8px}.speech-position{min-width:95px;font-size:8px}.speech-settings{margin-top:5px}.speech-settings summary{font-size:9px;padding:4px 0}.speech-options{display:grid;grid-template-columns:minmax(0,1fr) 85px;gap:10px;margin-top:5px}.speech-voice-field{grid-column:1;min-width:0}.speech-rate-field{grid-column:2;min-width:0;width:85px}.speech-field select{font-size:10px;padding-left:7px;min-height:34px}.speech-follow{grid-column:1;min-width:0;font-size:9px;min-height:30px}.speech-start-here{grid-column:2;font-size:9px;padding:5px 6px;gap:4px;min-height:30px}.speech-start-here svg{width:12px;height:12px}.speech-voice-notice{font-size:8px;line-height:1.6;flex-wrap:wrap;gap:3px 8px}.speech-help{font-size:8px;line-height:1.65;margin-top:3px}}
+@media(max-width:640px){.speech-source-field{grid-column:1/-1;grid-row:1;width:100%}.speech-voice-field,.speech-rate-field{grid-row:2}.speech-comparison{margin-top:6px;gap:5px 8px;font-size:8px}.speech-comparison>span{flex:1 1 145px}.speech-sample{font-size:9px;min-height:29px;padding:5px 7px}.speech-voice-guide{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.speech-settings summary svg{transition:none}}
+@media print{.speech-host{display:none!important}.reader-article .speech-current-block{background:none;box-shadow:none}}
