@@ -2,54 +2,69 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="Biblioteca para organizar, ler e anotar artigos e documentos em português.">
-<title>Margem — Biblioteca de artigos</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./reader.css"><link rel="stylesheet" href="./speech-player.css"><link rel="stylesheet" href="./glossary.css"><link rel="stylesheet" href="./documents.css">
-<link rel="stylesheet" href="./payload.css">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self' https://script.google.com https://script.googleusercontent.com"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2e624b"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icone-180.png"><link rel="stylesheet" href="./online.css">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Margem, sua biblioteca de leituras e anotações: para organizar, ler e anotar artigos e documentos em português.">
+<title>Margem · sua biblioteca de leituras e anotações</title>
+<link rel="icon" href="./icones/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./css/app.css"><link rel="stylesheet" href="./css/reader.css"><link rel="stylesheet" href="./css/speech-player.css"><link rel="stylesheet" href="./css/glossary.css"><link rel="stylesheet" href="./css/documents.css">
+<link rel="stylesheet" href="./css/catalog.css"><link rel="stylesheet" href="./css/payload.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self' https://script.google.com https://script.googleusercontent.com"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2e624b"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icones/icone-180.png"><link rel="stylesheet" href="./css/online.css"><link rel="stylesheet" href="./css/leitor-pdf.css">
 </head>
 <body data-theme="light">
 <a href="#library-main" class="skip-link">Ir para a biblioteca</a>
 <div id="library-view" class="library-layout">
 <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Fechar menu" hidden></button>
 <aside class="sidebar" id="sidebar" aria-label="Navegação da biblioteca">
-<a class="brand" href="#" aria-label="Margem, início"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 6h16v20H7z" stroke="currentColor" stroke-width="1.5"/><path d="M11 6v20M15 12h5M15 16h5M15 20h3" stroke="currentColor" stroke-width="1.5"/></svg></span><span>margem<span class="brand-subtitle">BIBLIOTECA DE LEITURA</span></span></a>
+<a class="brand" href="#" aria-label="Margem, início"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 6h16v20H7z" stroke="currentColor" stroke-width="1.5"/><path d="M11 6v20M15 12h5M15 16h5M15 20h3" stroke="currentColor" stroke-width="1.5"/></svg></span><span>margem</span></a>
 <div class="sidebar-section-label">Seu espaço</div>
 <nav id="primary-nav" class="primary-nav" aria-label="Artigos"></nav>
-<div class="collections-heading"><span class="sidebar-section-label">Grupos</span><button id="new-group" class="icon-button" title="Criar grupo" aria-label="Criar grupo"><span data-icon="plus"></span></button></div>
-<nav id="groups-nav" class="groups-nav" aria-label="Grupos de artigos"></nav>
+<nav id="labels-nav" class="labels-nav" aria-label="Rótulos"></nav>
+<div class="collections-heading"><span class="sidebar-section-label" id="groups-label">Grupos</span><button id="new-group" class="icon-button" title="Criar grupo" aria-label="Criar grupo"><span data-icon="plus"></span></button></div>
+<nav id="groups-nav" class="groups-nav" aria-label="Grupos"></nav>
 <p class="groups-hint" id="groups-hint">Reúna artigos por tema, projeto ou interesse.</p>
-<div class="sidebar-bottom"><div class="local-indicator"><span></span> Biblioteca pessoal online</div><button class="text-button add-help" id="add-help"><span data-icon="folder"></span> Como adicionar artigos</button><div class="folder-label">Google Drive <strong>Margem / artigos</strong></div></div>
+<div id="catalog-nav" hidden><div class="collections-heading"><span class="sidebar-section-label">Roteiros</span><button id="new-route" class="icon-button" title="Criar roteiro" aria-label="Criar roteiro"><span data-icon="plus"></span></button></div><nav id="routes-nav" class="groups-nav" aria-label="Roteiros"></nav></div>
+<div class="sidebar-bottom"><button class="text-button add-help" id="add-help"><span data-icon="info"></span> Como funciona</button></div>
 </aside>
 <div class="workspace">
-<header class="workspace-header"><div class="mobile-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button><span class="workspace-label">UM ESPAÇO PARA SUAS IDEIAS</span></div><div class="header-actions"><span id="connection-label" class="connection-label">Conectando à biblioteca…</span><button id="model-settings" hidden class="secondary-button model-settings-entry" title="Configurar conexão com um modelo" aria-label="Conectar um modelo"><span>Modelo</span></button><button id="refresh" class="icon-button" aria-label="Atualizar artigos" title="Atualizar artigos"><span data-icon="refresh"></span></button><button id="theme-toggle" class="icon-button" aria-label="Ativar tema escuro" title="Alternar tema"><span data-icon="moon"></span></button></div></header>
+<header class="workspace-header"><div class="mobile-heading"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false"><span data-icon="menu"></span></button></div><div class="header-actions"><span id="connection-label" class="connection-label">Conectando à biblioteca…</span><button id="model-settings" hidden class="secondary-button model-settings-entry" title="Configurar conexão com um modelo" aria-label="Conectar um modelo"><span>Modelo</span></button><button id="refresh" class="icon-button" aria-label="Atualizar artigos" title="Atualizar artigos"><span data-icon="refresh"></span></button><button id="theme-toggle" class="icon-button" aria-label="Ativar tema escuro" title="Alternar tema"><span data-icon="moon"></span></button><button id="profile-button" class="profile-button" type="button" aria-label="Abrir meu perfil" hidden><span class="avatar" aria-hidden="true"></span><span id="profile-label"></span></button></div></header>
 <main id="library-main" class="library-main" tabindex="-1">
-<div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">SUA ESTANTE DIGITAL</div><h1 id="page-title">Biblioteca</h1><p id="page-description">Artigos para descobrir, reunir e ler no seu ritmo.</p></div><div class="article-total" id="article-total" aria-live="polite">—</div></div>
+<div class="page-heading"><div><div class="eyebrow" id="page-eyebrow"></div><h1 id="page-title">Biblioteca</h1><p id="page-description"></p><div id="group-tools" class="group-tools"></div></div><div class="heading-side"><div id="heading-actions" class="heading-actions"></div><div class="article-total" id="article-total" aria-live="polite">—</div></div></div>
 <div id="library-error" class="error-banner" role="alert" hidden></div>
 <section id="featured" class="featured" aria-label="Leitura em destaque" hidden></section>
 <section class="catalog" aria-label="Catálogo de artigos">
-<div class="catalog-toolbar"><div class="search-field"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar artigos, autores e notas…" aria-label="Buscar artigos, autores ou anotações" aria-keyshortcuts="Control+K Meta+K"><kbd aria-hidden="true">Ctrl/⌘ K</kbd></div><div class="catalog-options"><select id="sort" aria-label="Ordenar artigos"><option value="newest">Mais recentes</option><option value="title">Título: A–Z</option><option value="recently-read">Lidos recentemente</option><option value="duration">Menor tempo de leitura</option></select><div class="view-switch" role="group" aria-label="Visualização"><button class="icon-button active" id="grid-view" aria-label="Visualização em cartões" aria-pressed="true"><span data-icon="grid"></span></button><button class="icon-button" id="list-view" aria-label="Visualização em lista" aria-pressed="false"><span data-icon="list"></span></button></div></div></div>
-<div class="catalog-caption"><span id="results-count" aria-live="polite">Carregando seus artigos…</span><button id="clear-search" class="text-button" hidden>Limpar busca</button></div>
+<div class="catalog-toolbar" id="catalog-toolbar"><div class="search-field"><span data-icon="search"></span><input id="search" type="search" placeholder="Buscar artigos, autores e notas…" aria-label="Buscar artigos, autores ou anotações" aria-keyshortcuts="Control+K Meta+K"><kbd aria-hidden="true">Ctrl/⌘ K</kbd></div><div class="catalog-options"><button id="filter-toggle" class="secondary-button filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel" hidden></button><select id="sort" aria-label="Ordenar artigos"><option value="newest">Mais recentes</option><option value="suggested">Lendo primeiro</option><option value="title">Título: A–Z</option><option value="recently-read">Lidos recentemente</option><option value="duration">Menor tempo de leitura</option></select><div class="view-switch" role="group" aria-label="Visualização"><button class="icon-button active" id="grid-view" aria-label="Visualização em cartões" aria-pressed="true"><span data-icon="grid"></span></button><button class="icon-button" id="list-view" aria-label="Visualização em lista" aria-pressed="false"><span data-icon="list"></span></button></div></div></div>
+<div id="filter-panel" class="filter-panel" hidden><div id="filter-options" class="filter-groups"></div><button id="manage-filters" type="button" class="text-button" hidden><span data-icon="edit"></span> Gerenciar rótulos</button><button id="filter-done" type="button" class="primary-button"></button></div>
+<div id="active-filters" class="active-filters"></div>
+<div class="catalog-caption" id="catalog-caption"><span id="results-count" aria-live="polite">Carregando seus artigos…</span><span class="caption-actions"><button id="clear-search" class="text-button" hidden>Limpar busca</button></span></div>
 <div id="article-list" class="article-list" aria-live="polite"><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+<button id="show-more" type="button" class="secondary-button show-more" hidden></button>
 </section>
-<footer class="library-footer"><span>Uma boa leitura começa com um espaço para voltar.</span><span id="sync-label"></span></footer>
+<footer class="library-footer"><span></span><span id="sync-label"></span></footer>
 </main>
 </div>
 </div>
+<header id="reading-bar" class="reading-bar" aria-label="Leitura aberta" hidden></header>
 <section id="reader-view" hidden aria-label="Leitor de artigos"></section>
+<section id="pdf-view" hidden aria-label="Leitor de PDF"></section>
+<section id="support-view" hidden aria-label="Material de apoio"></section>
 <section id="document-view" hidden aria-label="Documentos do artigo"></section>
 <dialog id="group-dialog" class="app-dialog"><form id="group-form"><div class="dialog-heading"><div><div class="eyebrow">ORGANIZE SUA BIBLIOTECA</div><h2 id="group-dialog-title">Novo grupo</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><span data-icon="close"></span></button></div><label for="group-name" class="field-label">Nome do grupo</label><input id="group-name" name="name" required maxlength="60" placeholder="Ex.: Inteligência artificial" autocomplete="off"><span class="field-label color-label">Cor</span><div id="group-colors" class="color-choices" role="group" aria-label="Cor do grupo"></div><p id="group-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="delete-group" type="button" class="danger-text" hidden>Excluir grupo</button><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar grupo</button></div></form></dialog>
 <dialog id="organize-dialog" class="app-dialog"><form id="organize-form"><div class="dialog-heading"><div><div class="eyebrow">DO SEU JEITO</div><h2>Organizar artigo</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar"><span data-icon="close"></span></button></div><p id="organize-article-title" class="organize-article-title"></p><label class="field-label" for="article-status">Estado da leitura</label><select id="article-status"><option value="unread">Ainda não lido</option><option value="reading">Em leitura</option><option value="done">Concluído</option></select><div class="field-label">Grupos</div><div id="membership-list" class="membership-list"></div><button id="create-group-from-article" type="button" class="text-button"><span data-icon="plus"></span> Criar um grupo</button><p id="organize-error" class="form-error" role="alert" hidden></p><div class="dialog-file-links" id="article-file-links"></div><div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar organização</button></div></form></dialog>
 <dialog id="help-dialog" class="app-dialog" aria-labelledby="help-dialog-title">
-  <div class="dialog-heading"><h2 id="help-dialog-title">Adicionar artigos</h2><button class="icon-button" data-close-dialog aria-label="Fechar"><span data-icon="close"></span></button></div>
+  <div class="dialog-heading"><h2 id="help-dialog-title">Como funciona</h2><button class="icon-button" data-close-dialog aria-label="Fechar"><span data-icon="close"></span></button></div>
   <div class="help-steps">
-    <div><span aria-hidden="true">1</span><p>No Google Drive, abra <strong>Margem / artigos</strong> e crie uma pasta para cada leitura. Coloque nela o texto em <strong>traducao.html</strong> e, se tiver, o PDF em <strong>original.pdf</strong>.</p></div>
-    <div><span aria-hidden="true">2</span><p>Clique em <strong>Atualizar artigos</strong> para procurar as pastas novas.</p></div>
-    <div><span aria-hidden="true">3</span><p>Antes de viajar, use <strong>Baixar para ler offline</strong> no cartão da leitura. O que você ler e anotar sem internet será enviado quando a conexão voltar.</p></div>
+    <div><span aria-hidden="true">1</span><p><strong>Cadastre.</strong> No início, toque em <strong>Nova leitura</strong>. Só o título já basta. Se quiser ler aqui, envie também o PDF, o texto em HTML ou os dois.</p></div>
+    <div><span aria-hidden="true">2</span><p><strong>Organize.</strong> Um <strong>grupo</strong> reúne leituras sem ordem. Um <strong>roteiro</strong> põe as leituras em sequência. Os <strong>rótulos</strong> servem para filtrar a lista. Os três ficam no menu ao lado.</p></div>
+    <div><span aria-hidden="true">3</span><p><strong>Leia.</strong> Toque em uma leitura e troque entre texto, PDF, fichamento e texto para IA pelas abas do alto. O texto pode ter mais de um idioma, e slides ou anexos vão em material de apoio. Para ler sem internet, baixe antes pelo menu da leitura ou pelo seu perfil.</p></div>
   </div>
-  <p class="help-note">Os textos ficam no seu Google Drive. Progresso e anotações ficam na planilha “Margem — dados”.</p>
-  <div class="dialog-actions"><button class="primary-button" data-close-dialog>Entendi</button></div>
+  <p class="help-note">Os arquivos ficam no seu Google Drive, em Margem / artigos. Também dá para pôr uma pasta com o PDF ali e tocar em Sincronizar. Fichas, rótulos, progresso e notas ficam na planilha “Margem — dados”.</p>
+  <div class="dialog-actions"><button id="import-list" type="button" class="secondary-button" hidden>Importar planilha</button><button class="primary-button" data-close-dialog>Entendi</button></div>
+</dialog>
+<dialog id="profile-dialog" class="app-dialog" aria-label="Meu perfil">
+  <div class="dialog-heading"><div class="profile-heading"><span class="avatar" aria-hidden="true"></span><div><h2>Meu perfil</h2><small id="profile-email"></small></div></div><button class="icon-button" data-close-dialog aria-label="Fechar"><span data-icon="close"></span></button></div>
+  <div id="profile-stats" class="profile-stats"></div>
+  <label class="field-label" for="profile-name">Como você quer aparecer</label><input type="text" id="profile-name" maxlength="80" placeholder="Seu nome" autocomplete="name">
+  <span class="field-label">Cor</span><div id="profile-colors" class="color-choices" role="group" aria-label="Cor do perfil"></div>
+  <div id="profile-actions" class="profile-actions"></div>
 </dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./js/app.js"></script>
 </body></html>
